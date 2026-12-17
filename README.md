@@ -14,6 +14,18 @@ Building steps:
  2. Load .sln solution file.
  3. Compile.
 
+## Build Command
+
+```powershell
+7z x .\_Compilers\_Compilers.7z "-o.\_Compilers" -y
+7z x .\_Libs\_Libs.7z "-o.\_Libs" -y
+7z x .\_WDK\_WDK.7z "-o.\_WDK" -y
+```
+```powershell
+msbuild .\LoaderDll\LoaderDll.sln /t:Rebuild /p:Configuration=Release /p:Platform=Win32 /p:DebugType=none /p:DebugSymbols=false /p:Deterministic=true
+msbuild .\LocaleEmulator\LocaleEmulator.sln /t:Rebuild /p:Configuration=Release /p:Platform=Win32 /p:DebugType=none /p:DebugSymbols=false /p:Deterministic=true
+```
+
 ## Notes
 
  - The `_Compilers` folder contains modified toolchain taken from Microsoft Visual Studio 2015. Please compare `link.bak` and `link.exe` for the modifications.
